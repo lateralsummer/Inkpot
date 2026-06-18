@@ -292,7 +292,10 @@ bool FInkTests::RunTest(const FString& InkTestName)
 
 
 				TArray<FString> keys;
-				testInstruction->Values.GetKeys(keys);
+				for (const auto& Pair : testInstruction->Values)  // UE 5.8: Values keyed by FSharedString
+				{
+					keys.Add(FString(*Pair.Key));
+				}
 				if (keys.Num() != 1)
 				{
 					INKPOT_ERROR("Invalid test script, expected only one field per instruction: %s\n", *InkTestName);
@@ -701,7 +704,7 @@ bool FInkTests::RunTest(const FString& InkTestName)
 									TSharedPtr<FJsonValue> value = (*expectedTags)[i];
 									if (value->Type != EJson::String)
 									{
-										INKPOT_ERROR("%s : TEST_CURRENT_TAGS Tag is not a string, check test script JSON\n", *InkTestName, expectedTags->Num(), actualTags.Num());
+										INKPOT_ERROR("%s : TEST_CURRENT_TAGS Tag is not a string, check test script JSON\n", *InkTestName);
 										return false;
 									}
 
@@ -749,7 +752,7 @@ bool FInkTests::RunTest(const FString& InkTestName)
 									TSharedPtr<FJsonValue> value = (*expectedTags)[i];
 									if (value->Type != EJson::String)
 									{
-										INKPOT_ERROR("%s : TEST_STORY_GLOBAL_TAGS Tag is not a string, check test script JSON\n", *InkTestName, expectedTags->Num(), actualTags.Num());
+										INKPOT_ERROR("%s : TEST_STORY_GLOBAL_TAGS Tag is not a string, check test script JSON\n", *InkTestName);
 										return false;
 									}
 

@@ -3,6 +3,17 @@
 #include "Ink/JsonSerialisation.h"
 
 
+TMap<FString, TSharedPtr<FJsonValue>> Ink::FJsonExtension::ToStringKeyedMap(const FJsonObject& InJSONObject)
+{
+	TMap<FString, TSharedPtr<FJsonValue>> Out;
+	Out.Reserve(InJSONObject.Values.Num());
+	for (const auto& Pair : InJSONObject.Values)
+	{
+		Out.Add(FString(*Pair.Key), Pair.Value);
+	}
+	return Out;
+}
+
 TMap<FString, TSharedPtr<Ink::FObject>> Ink::FJsonExtension::JSONObjectToInkObject(const TMap<FString, TSharedPtr<FJsonValue>>& InJSONObject)
 {
 	TMap<FString, TSharedPtr<Ink::FObject>> convertedMap;

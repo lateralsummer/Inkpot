@@ -13,5 +13,10 @@ namespace Ink
 		static TSharedPtr<Ink::FObject> JSONTokenToInkObject(const TSharedPtr<FJsonValue> InJSONToken);
 
 		static bool TryGetField(const FString& InFieldName, const FJsonObject& InJSONObject, TSharedPtr<FJsonValue>& OutValue);
+
+		// UE 5.8: FJsonObject::Values is keyed by UE::FSharedString, not FString.
+		// The Ink-runtime port consumes FString-keyed maps throughout, so convert
+		// at the engine boundary. Story-load-time only, never per-frame.
+		static TMap<FString, TSharedPtr<FJsonValue>> ToStringKeyedMap(const FJsonObject& InJSONObject);
 	};
 }

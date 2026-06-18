@@ -83,11 +83,12 @@ FInkpotList UInkpotListLibrary::MakeInkpotListFromGameplayTag(UInkpotStory *InSt
 void UInkpotListLibrary::ToGameplayTag(const FInkpotList &Value, FGameplayTag &ReturnValue)
 {
 	Ink::FInkList &list = Value.GetList();
-	for( auto &pair : list )
+	auto It = list.begin();
+	if( It != list.end() )
 	{
+		auto &pair = *It;
 		FString sTag = FString::Printf(TEXT("%s%s"),INK_ORIGIN_GAMEPLAYTAG_PREFIX, *pair.Key.GetFullName() );
 		ReturnValue = FGameplayTag::RequestGameplayTag(FName(sTag));
-		break;
 	}
 }
 
